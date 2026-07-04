@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jovi Wong — Founder, Engineer & Product Leader</title>
+  <meta name="description" content="Jovi Wong — Founder & Director at Yotta Space. Senior Project Manager with 8+ years experience. UBC Computer Engineering graduate." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Outfit', 'sans-serif'],
+            body: ['Quicksand', 'sans-serif'],
+          },
+          colors: {
+            accent: '#2563EB',
+            'accent-light': '#3B82F6',
+            'accent-glow': 'rgba(37,99,235,0.2)',
+            'bg-deep': '#0A0A0F',
+            'bg-base': '#0F0F17',
+            'bg-card': 'rgba(255,255,255,0.04)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #0A0A0F;
+      font-family: 'Quicksand', sans-serif;
+      color: #E2E8F0;
+      overflow-x: hidden;
+    }
+    h1,h2,h3,h4 { font-family: 'Outfit', sans-serif; }
+
+    /* Glass card */
+    .glass {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 16px;
+      transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+    }
+    .glass:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(37,99,235,0.35);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 48px rgba(37,99,235,0.12);
+    }
+
+    /* Navbar */
+    .navbar-glass {
+      background: rgba(10,10,15,0.75);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: #2563EB;
+      color: white;
+      border-radius: 10px;
+      padding: 12px 28px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.25s cubic-bezier(0.16,1,0.3,1);
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: #3B82F6;
+      box-shadow: 0 0 28px rgba(37,99,235,0.45);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #E2E8F0;
+      border-radius: 10px;
+      padding: 12px 28px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: 15px;
+      transition: all 0.25s cubic-bezier(0.16,1,0.3,1);
+      display: inline-block;
+    }
+    .btn-ghost:hover {
+      border-color: #2563EB;
+      background: rgba(37,99,235,0.1);
+      transform: translateY(-1px);
+    }
+
+    /* Avatar */
+    .avatar {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, #1D4ED8, #2563EB, #60A5FA);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 42px;
+      color: white;
+      border: 3px solid rgba(37,99,235,0.4);
+      box-shadow: 0 0 40px rgba(37,99,235,0.3);
+      margin: 0 auto;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    /* Timeline */
+    .timeline-line {
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #2563EB, rgba(37,99,235,0.1));
+    }
+    .timeline-dot {
+      width: 42px;
+      height: 42px;
+      background: rgba(37,99,235,0.15);
+      border: 2px solid #2563EB;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Skill pill */
+    .skill-pill {
+      background: rgba(37,99,235,0.1);
+      border: 1px solid rgba(37,99,235,0.25);
+      color: #93C5FD;
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .skill-pill:hover {
+      background: rgba(37,99,235,0.2);
+      border-color: #2563EB;
+      transform: translateY(-1px);
+    }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #FFFFFF 0%, #60A5FA 60%, #2563EB 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Section label */
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: #2563EB;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    /* Blob */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.08;
+      animation: blobMove 15s infinite;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.75s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Form input */
+    .form-input {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: #E2E8F0;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 14px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+    .form-input::placeholder { color: rgba(255,255,255,0.25); }
+
+    /* Stat card */
+    .stat-card {
+      text-align: center;
+      padding: 24px 20px;
+      border-radius: 16px;
+      background: rgba(37,99,235,0.08);
+      border: 1px solid rgba(37,99,235,0.18);
+    }
+
+    /* Contact card */
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: all 0.25s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .contact-card:hover {
+      background: rgba(37,99,235,0.1);
+      border-color: rgba(37,99,235,0.4);
+      transform: translateX(4px);
+    }
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      background: rgba(37,99,235,0.15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes blobMove {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33% { transform: translate(50px,-40px) scale(1.1); }
+      66% { transform: translate(-30px,25px) scale(0.9); }
+    }
+
+    /* Mobile nav */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: flex; }
+
+    /* Grid pattern */
+    .grid-bg {
+      background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #0A0A0F; }
+    ::-webkit-scrollbar-thumb { background: rgba(37,99,235,0.4); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════ -->
+  <nav class="navbar-glass fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-5xl mx-auto px-6 flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5">
+        <div style="width:34px;height:34px;background:linear-gradient(135deg,#1D4ED8,#60A5FA);border-radius:9px;display:flex;align-items:center;justify-content:center;">
+          <span style="font-family:Outfit;font-weight:800;font-size:15px;color:white;">JW</span>
+        </div>
+        <span style="font-family:Outfit;font-weight:700;font-size:16px;color:white;">Jovi Wong</span>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="hidden md:flex items-center gap-7">
+        <a href="#about" class="text-sm text-gray-400 hover:text-white transition-colors">About</a>
+        <a href="#experience" class="text-sm text-gray-400 hover:text-white transition-colors">Experience</a>
+        <a href="#skills" class="text-sm text-gray-400 hover:text-white transition-colors">Skills</a>
+        <a href="#projects" class="text-sm text-gray-400 hover:text-white transition-colors">Projects</a>
+        <a href="#contact" class="text-sm text-gray-400 hover:text-white transition-colors">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden md:block btn-primary text-sm py-2 px-5">Hire Me</a>
+        <button onclick="toggleMenu()" class="md:hidden text-gray-400 hover:text-white">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="navbar-glass border-t border-white border-opacity-5 px-6 py-5 flex-col gap-4 md:hidden">
+      <a href="#about" onclick="toggleMenu()" class="text-gray-300 text-sm">About</a>
+      <a href="#experience" onclick="toggleMenu()" class="text-gray-300 text-sm">Experience</a>
+      <a href="#skills" onclick="toggleMenu()" class="text-gray-300 text-sm">Skills</a>
+      <a href="#projects" onclick="toggleMenu()" class="text-gray-300 text-sm">Projects</a>
+      <a href="#contact" onclick="toggleMenu()" class="text-gray-300 text-sm">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════
+       HERO
+  ══════════════════════════════════ -->
+  <section class="relative min-h-screen flex items-center justify-center grid-bg pt-16 overflow-hidden">
+    <!-- Blobs -->
+    <div class="blob" style="width:500px;height:500px;background:#2563EB;top:-100px;left:-100px;animation-delay:0s;"></div>
+    <div class="blob" style="width:350px;height:350px;background:#60A5FA;bottom:-50px;right:-80px;animation-delay:5s;"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto px-6 text-center">
+      <!-- Avatar -->
+      <div class="avatar mb-8">JW</div>
+
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full text-xs font-medium" style="background:rgba(37,99,235,0.12);border:1px solid rgba(37,99,235,0.3);color:#93C5FD;">
+        <span style="width:6px;height:6px;background:#2563EB;border-radius:50%;display:inline-block;"></span>
+        Open to new opportunities
+      </div>
+
+      <h1 class="font-heading text-5xl md:text-7xl font-extrabold mb-4 leading-tight">
+        <span class="gradient-text">Jovi Wong</span>
+      </h1>
+
+      <p class="text-xl md:text-2xl text-gray-400 font-medium mb-3" style="font-family:Outfit;">
+        Founder & Director · <span style="color:#60A5FA;">Yotta Space</span>
+      </p>
+
+      <p class="text-base text-gray-500 max-w-xl mx-auto leading-relaxed mb-10">
+        Engineer turned Product Leader. Building AI-powered digital experiences at Yotta Space. 8+ years delivering complex projects at Merkle.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-14">
+        <a href="#contact" class="btn-primary">Get In Touch</a>
+        <a href="#experience" class="btn-ghost">View Experience</a>
+      </div>
+
+      <!-- Social links -->
+      <div class="flex justify-center gap-4">
+        <a href="mailto:joviw0715@gmail.com" class="contact-card" style="padding:10px 14px;border-radius:10px;display:inline-flex;">
+          <span style="font-size:16px;">📧</span>
+        </a>
+        <a href="https://www.linkedin.com/in/jovi-wong-yotta-space/" target="_blank" class="contact-card" style="padding:10px 14px;border-radius:10px;display:inline-flex;">
+          <span style="font-size:16px;">💼</span>
+        </a>
+        <a href="https://wa.me/85255304334" target="_blank" class="contact-card" style="padding:10px 14px;border-radius:10px;display:inline-flex;">
+          <span style="font-size:16px;">💬</span>
+        </a>
+        <a href="https://yotta-space.com" target="_blank" class="contact-card" style="padding:10px 14px;border-radius:10px;display:inline-flex;">
+          <span style="font-size:16px;">🌐</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       ABOUT
+  ══════════════════════════════════ -->
+  <section id="about" class="py-24 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+        <div class="reveal">
+          <div class="section-label">About Me</div>
+          <h2 class="font-heading font-bold text-3xl md:text-4xl text-white mb-6">Engineer, Leader &amp; Builder</h2>
+          <p class="text-gray-400 leading-relaxed mb-5">
+            As a Senior Project Manager, I leverage my engineering background and IT service expertise to deliver high-quality solutions for clients in various industries. With over 8 years of experience managing complex projects at Merkle, I've mastered the full lifecycle — from capturing user requirements and creating project documentation to implementing waterfall methodologies and ensuring quality assurance.
+          </p>
+          <p class="text-gray-400 leading-relaxed mb-8">
+            Today, I channel that experience into building Yotta Space — a digital innovation studio where I help ambitious clients create world-class websites, mobile apps, and AI-powered products. I'm passionate about applying my skills to help clients achieve their business goals and optimize their IT systems.
+          </p>
+          <div class="flex gap-3">
+            <a href="mailto:joviw0715@gmail.com" class="btn-primary">Email Me</a>
+            <a href="https://www.linkedin.com/in/jovi-wong-yotta-space/" target="_blank" class="btn-ghost">LinkedIn</a>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 gap-4 reveal">
+          <div class="stat-card">
+            <div class="font-heading font-extrabold text-4xl text-white mb-1">8+</div>
+            <div class="text-sm text-gray-400">Years at Merkle</div>
+          </div>
+          <div class="stat-card">
+            <div class="font-heading font-extrabold text-4xl text-white mb-1">50+</div>
+            <div class="text-sm text-gray-400">Projects Delivered</div>
+          </div>
+          <div class="stat-card">
+            <div class="font-heading font-extrabold text-4xl text-white mb-1">UBC</div>
+            <div class="text-sm text-gray-400">Computer Engineering</div>
+          </div>
+          <div class="stat-card">
+            <div class="font-heading font-extrabold text-4xl text-white mb-1">🚀</div>
+            <div class="text-sm text-gray-400">AI & Product Builder</div>
+          </div>
+
+          <!-- Education card -->
+          <div class="col-span-2 glass p-5 flex items-start gap-4">
+            <div style="width:44px;height:44px;min-width:44px;background:rgba(37,99,235,0.15);border:1px solid rgba(37,99,235,0.3);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;">🎓</div>
+            <div>
+              <div class="font-heading font-semibold text-white text-sm">University of British Columbia</div>
+              <div class="text-gray-400 text-xs mt-0.5">Bachelor of Applied Science — Computer Engineering</div>
+              <div class="text-gray-600 text-xs mt-1">Vancouver, Canada</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       EXPERIENCE
+  ══════════════════════════════════ -->
+  <section id="experience" class="py-24 px-6" style="background:rgba(255,255,255,0.01);">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <div class="section-label">Career</div>
+        <h2 class="font-heading font-bold text-3xl md:text-4xl text-white">Work Experience</h2>
+      </div>
+
+      <div class="relative pl-14">
+        <div class="timeline-line"></div>
+
+        <!-- Yotta Space -->
+        <div class="relative mb-10 reveal">
+          <div class="timeline-dot absolute -left-14 top-0">🚀</div>
+          <div class="glass p-7">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div>
+                <h3 class="font-heading font-bold text-white text-lg">Founder & Director</h3>
+                <div class="text-blue-400 font-medium text-sm mt-0.5">Yotta Space</div>
+              </div>
+              <span class="px-3 py-1 text-xs rounded-full font-medium" style="background:rgba(37,99,235,0.15);color:#60A5FA;border:1px solid rgba(37,99,235,0.25);">Current</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">
+              Founded and leading a digital innovation studio specializing in website design, mobile app development, AI integration, and UI/UX consulting. Building AI-powered products and voice assistant platforms for enterprise clients.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill">AI Products</span>
+              <span class="skill-pill">Product Strategy</span>
+              <span class="skill-pill">Full-Stack</span>
+              <span class="skill-pill">Client Relations</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Merkle -->
+        <div class="relative mb-10 reveal">
+          <div class="timeline-dot absolute -left-14 top-0">💼</div>
+          <div class="glass p-7">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div>
+                <h3 class="font-heading font-bold text-white text-lg">Senior Project Manager</h3>
+                <div class="text-blue-400 font-medium text-sm mt-0.5">Merkle</div>
+              </div>
+              <span class="px-3 py-1 text-xs rounded-full font-medium" style="background:rgba(255,255,255,0.06);color:#94A3B8;border:1px solid rgba(255,255,255,0.1);">8 Years</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">
+              Led complex digital transformation projects across multiple industries. Managed cross-functional teams, coordinated project resources, budgets and costs, and communicated directly with C-level clients and stakeholders. Implemented waterfall project management methodologies and ensured quality assurance throughout.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill">Waterfall PM</span>
+              <span class="skill-pill">Stakeholder Mgmt</span>
+              <span class="skill-pill">QA & Support</span>
+              <span class="skill-pill">IT Services</span>
+              <span class="skill-pill">Training</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- UBC -->
+        <div class="relative reveal">
+          <div class="timeline-dot absolute -left-14 top-0">🎓</div>
+          <div class="glass p-7">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div>
+                <h3 class="font-heading font-bold text-white text-lg">BASc, Computer Engineering</h3>
+                <div class="text-blue-400 font-medium text-sm mt-0.5">University of British Columbia</div>
+              </div>
+              <span class="px-3 py-1 text-xs rounded-full font-medium" style="background:rgba(255,255,255,0.06);color:#94A3B8;border:1px solid rgba(255,255,255,0.1);">Vancouver</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Bachelor of Applied Science in Computer Engineering. Built a strong foundation in software systems, hardware design, algorithms, and engineering problem-solving.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       SKILLS
+  ══════════════════════════════════ -->
+  <section id="skills" class="py-24 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <div class="section-label">Expertise</div>
+        <h2 class="font-heading font-bold text-3xl md:text-4xl text-white">Skills & Competencies</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- AI -->
+        <div class="glass p-7 reveal">
+          <div style="width:46px;height:46px;background:rgba(37,99,235,0.15);border:1px solid rgba(37,99,235,0.3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px;">🤖</div>
+          <h3 class="font-heading font-semibold text-white text-lg mb-4">Artificial Intelligence</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill">LLM Integration</span>
+            <span class="skill-pill">Voice AI</span>
+            <span class="skill-pill">RAG Systems</span>
+            <span class="skill-pill">AI Product Design</span>
+            <span class="skill-pill">Prompt Engineering</span>
+            <span class="skill-pill">Vector Search</span>
+          </div>
+        </div>
+
+        <!-- Product -->
+        <div class="glass p-7 reveal">
+          <div style="width:46px;height:46px;background:rgba(37,99,235,0.15);border:1px solid rgba(37,99,235,0.3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px;">📦</div>
+          <h3 class="font-heading font-semibold text-white text-lg mb-4">Product Management</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill">Product Strategy</span>
+            <span class="skill-pill">User Requirements</span>
+            <span class="skill-pill">Waterfall PM</span>
+            <span class="skill-pill">Roadmapping</span>
+            <span class="skill-pill">Stakeholder Mgmt</span>
+            <span class="skill-pill">QA & Testing</span>
+          </div>
+        </div>
+
+        <!-- Full-Stack -->
+        <div class="glass p-7 reveal">
+          <div style="width:46px;height:46px;background:rgba(37,99,235,0.15);border:1px solid rgba(37,99,235,0.3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px;">💻</div>
+          <h3 class="font-heading font-semibold text-white text-lg mb-4">Full-Stack Development</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill">Node.js</span>
+            <span class="skill-pill">React / Next.js</span>
+            <span class="skill-pill">TypeScript</span>
+            <span class="skill-pill">PostgreSQL</span>
+            <span class="skill-pill">Redis</span>
+            <span class="skill-pill">API Design</span>
+          </div>
+        </div>
+
+        <!-- Project Mgmt -->
+        <div class="glass p-7 reveal">
+          <div style="width:46px;height:46px;background:rgba(37,99,235,0.15);border:1px solid rgba(37,99,235,0.3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px;">📋</div>
+          <h3 class="font-heading font-semibold text-white text-lg mb-4">Project Management</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill">Budget Management</span>
+            <span class="skill-pill">Risk Management</span>
+            <span class="skill-pill">IT Services</span>
+            <span class="skill-pill">Documentation</span>
+            <span class="skill-pill">Training Programs</span>
+            <span class="skill-pill">Multi-industry</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       PROJECTS
+  ══════════════════════════════════ -->
+  <section id="projects" class="py-24 px-6" style="background:rgba(255,255,255,0.01);">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <div class="section-label">Portfolio</div>
+        <h2 class="font-heading font-bold text-3xl md:text-4xl text-white mb-3">Selected Projects</h2>
+        <p class="text-gray-500 text-base">Highlights coming soon — check back shortly.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Placeholder cards -->
+        <div class="glass p-8 text-center reveal" style="opacity:0.6;">
+          <div style="width:52px;height:52px;background:rgba(255,255,255,0.05);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px;">🔒</div>
+          <h3 class="font-heading font-semibold text-white mb-2">Project Alpha</h3>
+          <p class="text-gray-500 text-sm">Details coming soon</p>
+        </div>
+        <div class="glass p-8 text-center reveal" style="opacity:0.6;">
+          <div style="width:52px;height:52px;background:rgba(255,255,255,0.05);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px;">🔒</div>
+          <h3 class="font-heading font-semibold text-white mb-2">Project Beta</h3>
+          <p class="text-gray-500 text-sm">Details coming soon</p>
+        </div>
+        <div class="glass p-8 text-center reveal" style="opacity:0.6;">
+          <div style="width:52px;height:52px;background:rgba(255,255,255,0.05);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px;">🔒</div>
+          <h3 class="font-heading font-semibold text-white mb-2">Project Gamma</h3>
+          <p class="text-gray-500 text-sm">Details coming soon</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-10 reveal">
+        <a href="https://yotta-space.com" target="_blank" class="btn-ghost">See Yotta Space Work →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       CONTACT
+  ══════════════════════════════════ -->
+  <section id="contact" class="py-24 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <div class="section-label">Contact</div>
+        <h2 class="font-heading font-bold text-3xl md:text-4xl text-white mb-3">Let's Connect</h2>
+        <p class="text-gray-500 text-base max-w-md mx-auto">Have a project in mind or want to collaborate? I'd love to hear from you.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Contact methods -->
+        <div class="flex flex-col gap-4 reveal">
+          <a href="mailto:joviw0715@gmail.com" class="contact-card">
+            <div class="contact-icon">📧</div>
+            <div>
+              <div class="text-sm font-semibold text-white" style="font-family:Outfit;">Email</div>
+              <div class="text-xs text-gray-400 mt-0.5">joviw0715@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://wa.me/85255304334" target="_blank" class="contact-card">
+            <div class="contact-icon">💬</div>
+            <div>
+              <div class="text-sm font-semibold text-white" style="font-family:Outfit;">WhatsApp</div>
+              <div class="text-xs text-gray-400 mt-0.5">+852 5530 4334</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/jovi-wong-yotta-space/" target="_blank" class="contact-card">
+            <div class="contact-icon">💼</div>
+            <div>
+              <div class="text-sm font-semibold text-white" style="font-family:Outfit;">LinkedIn</div>
+              <div class="text-xs text-gray-400 mt-0.5">jovi-wong-yotta-space</div>
+            </div>
+          </a>
+          <a href="https://yotta-space.com" target="_blank" class="contact-card">
+            <div class="contact-icon">🌐</div>
+            <div>
+              <div class="text-sm font-semibold text-white" style="font-family:Outfit;">Yotta Space</div>
+              <div class="text-xs text-gray-400 mt-0.5">yotta-space.com</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Contact form -->
+        <div class="glass p-7 reveal">
+          <form onsubmit="handleSubmit(event)" class="flex flex-col gap-4">
+            <div>
+              <label class="block text-xs text-gray-400 mb-1.5">Your Name</label>
+              <input type="text" class="form-input" placeholder="Jane Smith" required />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1.5">Email</label>
+              <input type="email" class="form-input" placeholder="jane@example.com" required />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1.5">Message</label>
+              <textarea class="form-input" rows="4" placeholder="Tell me about your project..." style="resize:vertical;" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full text-center">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       FOOTER
+  ══════════════════════════════════ -->
+  <footer class="py-10 px-6 border-t" style="border-color:rgba(255,255,255,0.05);">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
+      <div class="flex items-center gap-2.5">
+        <div style="width:30px;height:30px;background:linear-gradient(135deg,#1D4ED8,#60A5FA);border-radius:8px;display:flex;align-items:center;justify-content:center;">
+          <span style="font-family:Outfit;font-weight:800;font-size:13px;color:white;">JW</span>
+        </div>
+        <span style="font-family:Outfit;font-weight:600;color:white;font-size:15px;">Jovi Wong</span>
+      </div>
+
+      <div class="flex gap-5 text-sm text-gray-500">
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+        <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </div>
+
+      <p class="text-xs text-gray-600">© 2025 Jovi Wong. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════ -->
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Mobile menu
+    function toggleMenu() {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    }
+
+    // Navbar hide on scroll
+    let lastY = 0;
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      nav.style.transform = y > lastY && y > 80 ? 'translateY(-100%)' : 'translateY(0)';
+      nav.style.transition = 'transform 0.3s cubic-bezier(0.16,1,0.3,1)';
+      lastY = y;
+    });
+
+    // Contact form
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const orig = btn.textContent;
+      btn.textContent = 'Sent! ✓';
+      btn.style.background = '#059669';
+      setTimeout(() => { btn.textContent = orig; btn.style.background = ''; e.target.reset(); }, 3000);
+    }
+  </script>
+</body>
+</html>
